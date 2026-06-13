@@ -1,0 +1,47 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model StudentDeliverySystem.Models.DeliveryRequest
+@{
+    ViewData["Title"] = "Edit Delivery Request";
+}
+
+<link rel="stylesheet" href="~/css/account-style.css" />
+
+<div class="account-box" style="max-width: 500px; margin: 50px auto; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+    <h2 class="account-title" style="text-align: center; margin-bottom: 25px;">Edit Delivery Request</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="UserId" />
+
+        <div class="form-group" style="margin-bottom: 15px;">
+            <label asp-for="Storename" style="display: block; margin-bottom: 8px; font-weight: bold;">Store Name:</label>
+            <input asp-for="Storename" class="form-input" required style="width: 100%; box-sizing: border-box;" />
+            <span asp-validation-for="Storename" style="color: #E74C3C; font-size: 13px;"></span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 15px;">
+            <label asp-for="CustomerPhone" style="display: block; margin-bottom: 8px; font-weight: bold;">Customer Phone:</label>
+            <input asp-for="CustomerPhone" type="tel" class="form-input" required style="width: 100%; box-sizing: border-box;" />
+            <span asp-validation-for="CustomerPhone" style="color: #E74C3C; font-size: 13px;"></span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 15px;">
+            <label asp-for="CustomerAddress" style="display: block; margin-bottom: 8px; font-weight: bold;">Customer Address:</label>
+            <input asp-for="CustomerAddress" class="form-input" required style="width: 100%; box-sizing: border-box;" />
+            <span asp-validation-for="CustomerAddress" style="color: #E74C3C; font-size: 13px;"></span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+            <label asp-for="OrderDetails" style="display: block; margin-bottom: 8px; font-weight: bold;">Order Details:</label>
+            <textarea asp-for="OrderDetails" class="form-input" style="height: 100px; resize: none; width: 100%; box-sizing: border-box;" required></textarea>
+            <span asp-validation-for="OrderDetails" style="color: #E74C3C; font-size: 13px;"></span>
+        </div>
+
+        <div style="display: flex; gap: 15px;">
+            <button type="submit" class="btn-submit" style="flex: 1; border-radius: 4px;">Save Changes</button>
+            <a asp-action="DeliveryRequest" class="btn-submit" style="flex: 1; background-color: #7f8c8d; text-decoration: none; text-align: center; line-height: 35px; border-radius: 4px; color: white;">Cancel</a>
+        </div>
+    </form>
+</div>

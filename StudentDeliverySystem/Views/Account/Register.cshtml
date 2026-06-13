@@ -1,0 +1,47 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model StudentDeliverySystem.Models.User
+@{
+    ViewData["Title"] = "Create New Account";
+}
+<link rel="stylesheet" href="~/css/account-style.css" />
+<div class="account-box">
+    <h2 class="account-title"> Create New Account </h2>
+    <form asp-action="Register" method="post" id="registerForm">
+        <div asp-validation-summary="ModelOnly" style="color: #E74C3C; margin-bottom:15px; font-size: 14px;"> </div>
+        <div class="form-group">
+            <label asp-for="Username"> User Name: </label>
+            <input asp-for="Username" class="form-input" id="usernameInput" placeholder="Enter User Name" required />
+            <span asp-validation-for="Username" style="color:#E74c3c; font-size: 13px;"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Password"> Password: </label>
+            <input asp-for="Password" type="password" class="form-input" id="passwordInput" placeholder="Enter Password" required />
+            <div class="error-message" id="passwordError" style="display: none; color: #e74c3c; font-size: 13px; margin-top: 5px;">
+                You Must Enter More Than 6 Characters!
+            </div>
+        </div>
+        <button type="submit" class="btn-submit"> Register An Account</button>
+    </form>
+    <div class="account-footer">
+        <a asp-action="Login"> Already Have an Account? Login Here</a>
+    </div>
+</div>
+<script src="~/js/register-script.js"></script>
+<script>
+    var inputField = document.querySelector("[asp-for='Username']") || document.getElementById("usernameInput");
+
+    if (inputField) {
+        inputField.addEventListener("input", function () {
+
+            var errorSpan = document.querySelector("[data-valmsg-for='Username']");
+
+
+            if (errorSpan) {
+                errorSpan.textContent = "";
+            }
+        });
+    }
+</script>
+

@@ -1,0 +1,49 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+<style>
+
+    .validation-summary-valid {
+        display: none;
+    }
+
+
+    .account-box div[asp-validation-summary] ul,
+    .account-box .validation-summary-errors ul {
+        list-style-type: none;
+        list-style: none ;
+        padding: 0;
+        margin: 0;
+    }
+
+
+    .account-box div[asp-validation-summary] li,
+    .account-box .validation-summary-errors li {
+        list-style-type: none;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: block;
+    }
+</style>
+<link rel="stylesheet" href="~/css/account-style.css" />
+<div class="account-box">
+    <h2 class="account-title"> Login </h2>
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="ModelOnly" style="color: #E74C3C; margin-bottom: 20px; font-size: 14px; text-align: center; list-style: none; padding: 0;"></div>
+        <div class="form-group">
+            <label> Username: </label>
+            <input name="username" class="form-input" id="usernameLogin" placeholder="Enter Your Name" required />
+        </div>
+        <div class="form-group">
+            <label> Password: </label>
+            <input name="password" type="password" class="form-input" placeholder="Enter Your Password" required />
+        </div>
+        <button type="submit" class="btn-login"> Login </button>
+    </form>
+    <div class="account-footer">
+        <a asp-action="Register"> Don't Have an Account? Create a New One Now. </a>
+    </div>
+</div>
+<script src="~/js/login-script.js"></script>
+

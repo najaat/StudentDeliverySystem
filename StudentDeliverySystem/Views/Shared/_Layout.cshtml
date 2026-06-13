@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - StudentDeliverySystem</title>
+    @* <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /> *@
+    <link rel="stylesheet" href="~/css/account-style.css" asp-append-version="true" />
+    @* <link rel="stylesheet" href="~/WebApplication_DeliverySystem.styles.css" asp-append-version="true" /> *@
+</head>
+<body>
+    <header class="custom-header">
+        <div class="nav-container">
+            <a class="brand-logo" asp-controller="Home" asp-action="Index">🚀 Delivery Order System </a>
+            <a class="btn-header-login" asp-controller="Account" asp-action="Login"> Login </a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="custom-footer">
+        <div class="container">
+            &copy; 2026 - StudentDeliverySystem - <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
